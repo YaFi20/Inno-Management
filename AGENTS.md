@@ -38,6 +38,9 @@ Die GitHub Action baut das PDF bei jedem Push und legt es als Artefakt ab.
 - Offene Stellen sind mit `\TODO{...}` markiert (rot im PDF). Finden mit
   `grep -rn "TODO" kapitel/ Seminararbeit.tex Literatur_Abschlussarbeit.bib`.
   Vor der Abgabe alle füllen und `\showtodosfalse` setzen.
+- Maßgeblich für alle Inhalte und Zahlen ist das finale Pitch-Deck vom
+  20.12.2026. Ältere Abgaben (Arbeitsaufträge 1–4) sind überholt und dienen nur
+  dazu, die Entwicklung in der Reflexion nachzuzeichnen.
 - Keine Fakten, Zahlen oder Feedbackinhalte erfinden. Jede Zahl braucht eine
   Quelle im Literaturverzeichnis.
 - Die Reflexion ist eine persönliche Leistung: Texte in der Ich-Form des Autors,
