@@ -1,0 +1,132 @@
+%%% ---------------------------------------------------------------------------------
+%%% Seminararbeit (Reflexion) im Seminar
+%%% „Vom Innovationsproblem zur Managemententscheidung“, THA, WiSe 2026/27
+%%%
+%%% Basis: THA-Vorlage Abschlussarbeit V3.1 (10/2024, Phillip Heidegger u. a.)
+%%%
+%%% Offene Stellen sind im Text mit \TODO{...} markiert und erscheinen im PDF
+%%% in roter Schrift. Vor der Abgabe: \showtodosfalse setzen (unten), dann
+%%% verschwinden sie; besser ist, alle mit grep -rn "TODO" zu finden und zu füllen.
+%%% ---------------------------------------------------------------------------------
+\documentclass[12pt,a4paper%
+              ,oneside     % fuer PDF-Abgabe, bei Druck twoside
+              ,titlepage
+              ,DIV=13
+              ,headinclude
+              ,footinclude=false%
+              ,cleardoublepage=empty%
+              ,parskip=half,
+              BCOR=0mm,
+              ]{scrreprt}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Markierung für offene Stellen
+\newif\ifshowtodos
+\showtodostrue   % vor der Abgabe auf \showtodosfalse setzen
+\DeclareRobustCommand{\TODO}[1]{%
+  \ifshowtodos{\sffamily\small\color{THAred}[\textbf{TODO:} #1]}\fi}
+
+% TODO: Matrikelnummer, Anschrift, Telefon und THA-Mail eintragen.
+\usepackage[authorName={Yannick Leon Fischer}
+           ,authorEnrolmentNo={\TODO{Matrikelnr.}}
+           ,authorStreet={\TODO{Straße}}
+           ,authorZip={\TODO{PLZ}}
+           ,authorCity={\TODO{Ort}}
+           ,authorEMail={\TODO{vorname.nachname@tha.de}}
+           ,authorPhone={\TODO{Telefon}}
+           ,authorSignaturePlace={Augsburg}
+           ,studyProgram={Business Information Systems}
+           ,thesisType={Seminararbeit (Reflexion)}
+           ,thesisTitle={Vom Innovationsproblem zur Managemententscheidung: Reflexion des Proposals für die Timber Systems GmbH \& Co.~KG}
+           ,studyDegree={{Master of Science (M.\,Sc.)}}
+           ,faculty={{Fakultät für \\ Informatik}}
+           ,topicAssignment={13.10.2026}
+           ,submissionDate={19.01.2027}
+           ,defenseDate={22.12.2026}
+           ,nonDisclosure={false}
+           ,supervisor={Prof.~Dr.~Christoph Buck}
+           ,supervisorDeputy={Tim Heidenreich, Nina Weber}
+           ]{THA-Abschlussarbeit}
+
+\hypersetup{
+  colorlinks=true,
+  allcolors = THAi-Blue,
+  linktocpage,
+  pdftitle={Reflexion: Proposal für die Timber Systems GmbH \& Co. KG},
+  pdfauthor={Yannick Leon Fischer}
+}
+
+% Literaturdatenbank
+\bibliography{Literatur_Abschlussarbeit}
+
+\graphicspath{{img/}}
+
+\usepackage{caption}
+\DeclareCaptionLabelFormat{something}{#2.#1.}
+\captionsetup[lstlisting]{labelformat=something}
+
+% ---------------------------------------------------------------
+% Eigene Befehle
+% ---------------------------------------------------------------
+\usetikzlibrary{positioning,arrows.meta}
+
+
+% Einheitliche Teilüberschriften je Woche (Vorgabe aus Vorlesung 0)
+\newcommand{\Vorgehen}{\subsection*{Vorgehen}}
+\newcommand{\Vorbereitung}{\subsection*{Vorbereitung}}
+\newcommand{\Erkenntnisse}{\subsection*{Erkenntnisse}}
+\newcommand{\Feedback}{\subsection*{Feedback}}
+\newcommand{\Learnings}{\subsection*{Learnings}}
+
+\newcommand{\COzwei}{CO\textsubscript{2}}
+\newcommand{\COaeq}{kg~CO\textsubscript{2}-Äq.}
+
+\begin{document}
+
+\selectlanguage{\thesisLanguage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\THAtitlepage
+
+\tableofcontents
+
+%%% --------------------------------------------------
+%%% Inhalt
+%%% --------------------------------------------------
+
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+\include{kapitel/01_einleitung}
+\include{kapitel/02_case}
+\include{kapitel/03_definieren}
+\include{kapitel/04_strukturieren}
+\include{kapitel/05_konzipieren}
+\include{kapitel/06_ueberzeugen}
+\include{kapitel/07_pitch}
+\include{kapitel/08_uebergreifend}
+\include{kapitel/09_fazit}
+
+% --------------------------------------------------
+% Verzeichnisse
+% --------------------------------------------------
+\listoffigures
+\addcontentsline{toc}{chapter}{Abbildungsverzeichnis}
+\listoftables
+\addcontentsline{toc}{chapter}{Tabellenverzeichnis}
+
+\renewcommand{\bibfont}{\footnotesize}
+\printbibliography[title={Literaturverzeichnis},
+                   heading=bibintoc]
+
+\appendix
+\include{kapitel/A_anhang}
+
+% Selbständigkeitserklärung
+\AuthorDeclaration
+
+\end{document}

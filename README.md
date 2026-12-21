@@ -1,48 +1,27 @@
-# HSA Abschlussarbeit
+# Seminararbeit: Reflexion zum Proposal für Timber Systems
 
-## Informationen für Studierende
+Reflexion im Seminar „Vom Innovationsproblem zur Managemententscheidung“
+(THA, WiSe 2026/27), gebaut auf der LaTeX-Vorlage der THA für Abschlussarbeiten.
 
-Das Projekt stellt eine Vorlage für Ihre Abschlussarbeit dar. Bitte clonen
-Sie das Projekt. Anschließend entfernen Sie am besten den Remote Host aus
-dem Repository, und nutzen die Vorlage, um Ihre Arbeit zu schreiben.
+- Abgabe: **19.01.2027, 12:00 Uhr** via Moodle
+- Umfang: 15–20 Seiten, je Woche Vorgehen, Vorbereitung, Erkenntnisse, Feedback, Learnings
 
-Sollten Sie Änderungen an der Vorlage vornehmen, von denen Sie denken, sie
-sind auch für andere Studierende interessant, zögern Sie bitte nicht, die
-Änderungen an die Dozenten weiterzugeben oder besser noch diese in Gitlab 
-unter [Issues](https://gitlab.informatik.hs-augsburg.de/tha-latex-templates/abschlussarbeit/-/issues) 
-als **Improvement** oder **Feature** einzustellen. Wir werden die Anpassung, 
-falls dies Sinn macht, dann in die Vorlage integrieren.
+## Bauen
 
-### Fehler im Template
-
-Fehler können in der Vorlage immer vorhanden sein. Sollten Sie einen solchen
-entdecken, melden Sie dies gerne auch unter [Issues](https://gitlab.informatik.hs-augsburg.de/tha-latex-templates/abschlussarbeit/-/issues) 
-und wählen sie **Error** aus. Wir werden dann versuchen, den Fehler zu korrigieren.
-
-### Wichtiger Hinweis
-
-Sie müssen unabhängig von der Vorlage sicherstellen, dass Sie die formalen
-Kriterien, die an die Abschlussarbeit gestellt werden, erfüllen. Sie sollten 
-also bei der Titelseite, der Erklärung, der Literatur etc. jeweils mit
-Ihrem Erstbetreuer klären, was die formalen Vorgaben sind, und dann selber
-sicherstellen, dass Sie diese einhalten.
-
-## Nutzung
-
-Unter Linux kann die PDF mit
 ```sh
-make
+make        # erzeugt Seminararbeit.pdf
+make clean  # löscht Hilfsdateien
 ```
-erzeugt werden. Notwendig ist hierfür eine normale TeX-Installation. 
-Mithilfe von
+
+Benötigt eine TeX-Live-Installation mit `biber` und `latexmk`. Alternativ das
+PDF aus dem Artefakt der GitHub Action „PDF bauen“ laden.
+
+## Offene Stellen
+
+Alle Lücken sind im Text mit `\TODO{...}` markiert und erscheinen im PDF rot:
+
 ```sh
-make clean
+grep -rn "TODO" kapitel/ Seminararbeit.tex Literatur_Abschlussarbeit.bib i18n/de.tex
 ```
-können alle temporären Dateien gelöscht werden.
 
-## HSA gitlab runner
-
-Der Gitlab Runner ist zur Zeit so konfiguriert, dass mithilfe einer
-Docker Installation für das Image "texlive/texlive" das makefile
-genutzt wird, um die PDF Datei zu bauen. Die PDFs sind jeweils als
-Build-Artefakte im Gitlab vorhanden. 
+Arbeitsregeln für das Repository stehen in [AGENTS.md](AGENTS.md).

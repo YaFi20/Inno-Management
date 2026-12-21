@@ -1,12 +1,13 @@
 % translations in German
-\def\localeThesis{Abschlussarbeit}
-\def\localeReachingDegree{zur Erlangung des Grades}
+% Angepasst für die Seminararbeit (Reflexion) statt einer Abschlussarbeit
+\def\localeThesis{Seminararbeit}
+\def\localeReachingDegree{im Rahmen des Studiums}
 \def\localeCreatedBy{erstellt von}
-\def\localeSupervisor{Erstprüfer}
-\def\localeSupervisorDep{Zweitprüfer}
-\def\localeTopicAssignment{Themenvergabe am}
+\def\localeSupervisor{Prüfer}
+\def\localeSupervisorDep{Betreuung}
+\def\localeTopicAssignment{Seminarbeginn}
 \def\localeSubmittedOn{Eingereicht am}
-\def\localeDefenseOn{Verteidigung am}
+\def\localeDefenseOn{Abschlusspitch am}
 \def\localeNDA{Geheimhaltungsvereinbarung}
 \def\localeIn{in}
 \def\localeYes{Ja}
@@ -15,26 +16,32 @@
 \def\localePhone{T}
 \def\localeFax{F}
 
+% TODO: Wortlaut der Erklärung mit den Vorgaben des Seminars (Moodle) abgleichen.
+% Der Absatz zur KI-Nutzung ist ergänzt, weil Vorlesung 0 die Offenlegung verlangt.
 \newcommand{\AuthorDeclaration}{
   \newpage
-  \section*{Erklärung zur Abschlussarbeit} 
-  
-  Hiermit versichere ich, die eingereichte Abschlussarbeit selbständig verfasst
+  \section*{Erklärung zur Seminararbeit}
+  \addcontentsline{toc}{chapter}{Erklärung zur Seminararbeit}
+
+  Hiermit versichere ich, die eingereichte Seminararbeit selbständig verfasst
   und keine andere als die von mir angegebenen Quellen und Hilfsmittel benutzt
   zu haben. Wörtlich oder inhaltlich verwendete Quellen wurden entsprechend den
   anerkannten Regeln wissenschaftlichen Arbeitens zitiert. Ich erkläre
   weiterhin, dass die vorliegende Arbeit noch nicht anderweitig als
-  Abschlussarbeit eingereicht wurde. Das Merkblatt zum Täuschungsverbot im
-  Prüfungsverfahren der Hochschule Augsburg habe ich gelesen und zur Kenntnis
+  Prüfungsleistung eingereicht wurde. Das Merkblatt zum Täuschungsverbot im
+  Prüfungsverfahren der Technischen Hochschule Augsburg habe ich gelesen und zur Kenntnis
   genommen. Ich versichere, dass die von mir abgegebene Arbeit keinerlei
   Plagiate, Texte oder Bilder umfasst, die durch von mir beauftragte Dritte
   erstellt wurden.
-  
-  \thesis@authorSignaturePlace, den \today
-  
+
+  Generative KI-Werkzeuge habe ich in dem in Abschnitt~\ref{sec:ki} beschriebenen
+  Umfang genutzt. Für alle Inhalte dieser Arbeit trage ich die Verantwortung.
+
+  \thesis@authorSignaturePlace, den \thesis@submissionDate
+
   \vspace*{2cm}
-  
+
   \rule[-0.2cm]{7cm}{0.5pt}
-  
-  {\thesis@authorName} 
+
+  {\thesis@authorName}
 }
